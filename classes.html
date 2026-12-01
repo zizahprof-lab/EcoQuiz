@@ -321,6 +321,26 @@ button#copyQuizNotes:hover:not(:disabled){background:#eee8ff}
 .quizShareDate{font-size:11px;font-weight:650;color:#237966;margin:6px 0 0;line-height:1.35}
 .quizShareDate::before{content:"◷";font-size:13px;color:inherit;margin-right:6px}
 .quizShareDate.estimated{font-weight:500;color:#7a6676}
+
+/* Aperçu général du quiz avant sa diffusion */
+.preview-tab-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button.preview-tab{padding:9px 13px;background:#eef2ff;color:#4f46e5;border:1px solid #c7d2fe;border-radius:8px;font-size:12px}
+button.preview-tab.active{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.quizPreviewPanel{border:1px solid #c7d2fe;border-radius:11px;background:#f8faff;padding:18px;margin:12px 0 18px}
+.quizPreviewIntro{background:#eef2ff;padding:13px;border-radius:9px;margin-bottom:15px}
+.quizPreviewIntro h3{margin:0 0 5px;color:#312e81;font-size:18px}
+.quizPreviewIntro p{margin:4px 0;font-size:12px;color:#475569}
+.quizPreviewQuestion{background:white;border:1px solid #dce5f4;border-left:4px solid #6366f1;border-radius:8px;padding:14px 16px;margin:12px 0}
+.quizPreviewQuestion h4{margin:0 0 10px;font-size:14px;color:#253b60}
+.quizPreviewPrompt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:13px;margin:8px 0 12px}
+.quizPreviewOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.quizPreviewOption{background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:9px 11px;font-size:12px;overflow-wrap:anywhere}
+.quizPreviewOption.is-answer{background:#dcfce7;border-color:#4ade80;color:#166534;font-weight:700}
+.quizPreviewExplanation{background:#fff7e6;border-left:3px solid #f59e0b;padding:9px 11px;margin-top:10px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.quizPreviewMissing{border-color:#fca5a5;background:#fff1f2}
+.quizPreviewEmpty{font-size:13px;color:#64748b}
+.quizPreviewActions{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+@media(max-width:650px){.quizPreviewOptions{grid-template-columns:1fr}.quizPreviewPanel{padding:12px}.preview-tab-controls{width:100%}button.preview-tab{flex:1}}
 </style></head><body>
 <header><strong>Éco<span style="color:#b95288">Quiz</span></strong><div class="row"><a href="./">Accueil</a><span class="muted">Gestion des classes et évaluations</span>
 <span id="teacherNotifArea" class="teacherNotifArea hide">
@@ -402,8 +422,17 @@ button#copyQuizNotes:hover:not(:disabled){background:#eee8ff}
   <p id="copyMessage" class="muted" role="status" aria-live="polite"></p>
  </form>
 </section>
-<div class="card hide" id="editor"><div class="flex"><h2>Éditeur de quiz</h2><button class="secondary" id="closeEditor">Fermer</button></div><div class="ai-panel"><h3>✦ Assistant IA — création de quiz</h3><p class="muted">Importe ton cours ou colle ton contexte. L'IA propose un brouillon que tu corriges avant partage.</p><div class="grid"><div><label for="aiFile">Document de cours (PDF, Word, CSV, TXT, MD)</label><input id="aiFile" type="file" accept=".pdf,.docx,.csv,.tsv,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/csv,application/vnd.ms-excel,text/comma-separated-values,text/tab-separated-values,text/plain" aria-describedby="aiFileInfo"><p id="aiFileInfo" class="muted">PDF, DOCX, CSV, TSV, TXT ou MD. Pour importer une liste d’élèves Pronote, utilise le bouton « Importer CSV Pronote » dans la liste des élèves.</p></div><div><label>Nombre de questions</label><input id="aiCount" type="number" min="1" max="30" value="10"><label>Propositions par QCM</label><select id="aiOptions"><option value="3">3 réponses</option><option value="4" selected>4 réponses</option></select></div></div><p><label>Cours ou contexte</label><textarea id="aiSource" rows="7" maxlength="50000" placeholder="Colle le texte ici…"></textarea></p><p class="tf-info"><span class="tf-icon">V/F</span> <span><strong>Vrai / Faux intégrés automatiquement</strong><small>Environ 20 % des questions sont des affirmations à valider, avec réponses Vrai ou Faux.</small></span></p><p><label>Consignes complémentaires</label><input id="aiExtra" maxlength="1200" placeholder="Ex. niveau seconde, situations professionnelles en institut"></p><div class="row"><button type="button" id="aiGenerate">✦ Générer une première version</button><button type="button" class="secondary" id="aiMore">+ Suggérer 3 questions</button></div><p id="aiMessage" class="muted" aria-live="polite"></p></div><label class="title-label">Titre de l'évaluation <span class="auto-title-tag">✦ Proposé par l'IA</span></label><input id="quizTitle" maxlength="150" placeholder="Ex. Chapitre 2 — Le fonctionnement de l'entreprise"><h3 class="questions-heading"><span>Questions et réponses</span><span class="question-total" id="questionTotal">0 question</span></h3><div id="questionEditor"></div><div class="row"><button class="secondary" id="addQuestion">+ Question</button><button id="saveQuiz">✓ Valider mon quiz</button></div><p id="editorMsg" class="muted"></p></div>
-<div class="card hide" id="quizDetail"><div class="flex"><h2 id="quizDetailTitle"></h2><div class="row"><span class="ecoMenu"><button type="button" class="moreOptions" title="Options du quiz" aria-label="Options de ce quiz" aria-haspopup="true" aria-expanded="false">⋮</button><span class="ecoMenuPanel hide"><button type="button" class="dangerMenuAction" data-delete-current="quiz">Supprimer ce quiz / test</button></span></span><button id="closeQuizDetail" class="secondary">Fermer</button></div></div><div class="row"><span id="quizStatus" class="tag"></span><button id="togglePublish">Ouvrir aux élèves</button></div><div id="sharing" class="hide"><p>Code du quiz : <span id="joinCode" class="code"></span></p><div id="qrArea"></div><p><a id="quizUrl" href="#" target="_blank" rel="noopener"></a></p><button class="secondary" id="copyQuizLink">Copier le lien</button></div><div class="pronoteExportHead">
+<div class="card hide" id="editor"><div class="flex"><h2>Éditeur de quiz</h2><button class="secondary" id="closeEditor">Fermer</button></div><div class="ai-panel"><h3>✦ Assistant IA — création de quiz</h3><p class="muted">Importe ton cours ou colle ton contexte. L'IA propose un brouillon que tu corriges avant partage.</p><div class="grid"><div><label for="aiFile">Document de cours (PDF, Word, CSV, TXT, MD)</label><input id="aiFile" type="file" accept=".pdf,.docx,.csv,.tsv,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv,application/csv,application/vnd.ms-excel,text/comma-separated-values,text/tab-separated-values,text/plain" aria-describedby="aiFileInfo"><p id="aiFileInfo" class="muted">PDF, DOCX, CSV, TSV, TXT ou MD. Pour importer une liste d’élèves Pronote, utilise le bouton « Importer CSV Pronote » dans la liste des élèves.</p></div><div><label>Nombre de questions</label><input id="aiCount" type="number" min="1" max="30" value="10"><label>Propositions par QCM</label><select id="aiOptions"><option value="3">3 réponses</option><option value="4" selected>4 réponses</option></select></div></div><p><label>Cours ou contexte</label><textarea id="aiSource" rows="7" maxlength="50000" placeholder="Colle le texte ici…"></textarea></p><p class="tf-info"><span class="tf-icon">V/F</span> <span><strong>Vrai / Faux intégrés automatiquement</strong><small>Environ 20 % des questions sont des affirmations à valider, avec réponses Vrai ou Faux.</small></span></p><p><label>Consignes complémentaires</label><input id="aiExtra" maxlength="1200" placeholder="Ex. niveau seconde, situations professionnelles en institut"></p><div class="row"><button type="button" id="aiGenerate">✦ Générer une première version</button><button type="button" class="secondary" id="aiMore">+ Suggérer 3 questions</button></div><p id="aiMessage" class="muted" aria-live="polite"></p></div><label class="title-label">Titre de l'évaluation <span class="auto-title-tag">✦ Proposé par l'IA</span></label><input id="quizTitle" maxlength="150" placeholder="Ex. Chapitre 2 — Le fonctionnement de l'entreprise"><h3 class="questions-heading"><span>Questions et réponses</span><span class="question-total" id="questionTotal">0 question</span></h3>
+<div class="preview-tab-controls" role="group" aria-label="Affichage du quiz">
+<button type="button" class="preview-tab active" id="editQuestionsTab" aria-pressed="true">✎ Questions</button>
+<button type="button" class="preview-tab" id="previewQuestionsTab" aria-pressed="false">◉ Aperçu général</button>
+</div>
+<div id="questionEditor"></div>
+<div id="editorPreviewPanel" class="quizPreviewPanel hide" aria-live="polite"></div>
+<div class="row" id="quizEditorActions"><button class="secondary" id="addQuestion">+ Question</button><button type="button" id="previewBeforeSave" class="secondary">◉ Voir l’aperçu</button><button id="saveQuiz">✓ Valider mon quiz</button></div><p id="editorMsg" class="muted"></p></div>
+<div class="card hide" id="quizDetail"><div class="flex"><h2 id="quizDetailTitle"></h2><div class="row"><span class="ecoMenu"><button type="button" class="moreOptions" title="Options du quiz" aria-label="Options de ce quiz" aria-haspopup="true" aria-expanded="false">⋮</button><span class="ecoMenuPanel hide"><button type="button" class="dangerMenuAction" data-delete-current="quiz">Supprimer ce quiz / test</button></span></span><button id="closeQuizDetail" class="secondary">Fermer</button></div></div><div class="row"><span id="quizStatus" class="tag"></span><button type="button" id="savedQuizPreviewToggle" class="secondary">◉ Aperçu général avant partage</button><button id="togglePublish">Ouvrir aux élèves</button></div>
+<div id="savedQuizPreviewPanel" class="quizPreviewPanel hide" aria-live="polite"></div>
+<div id="sharing" class="hide"><p>Code du quiz : <span id="joinCode" class="code"></span></p><div id="qrArea"></div><p><a id="quizUrl" href="#" target="_blank" rel="noopener"></a></p><button class="secondary" id="copyQuizLink">Copier le lien</button></div><div class="pronoteExportHead">
  <h3>Résultats de cette évaluation</h3>
  <div class="pronoteExportButtons">
   <button type="button" id="exportQuizCsv" class="secondary" disabled>⬇ CSV PRONOTE · 2 colonnes</button>
@@ -651,7 +680,7 @@ async function refreshSelected(){
 el('back').onclick=()=>{hide('classDetails');hide('editor');hide('quizDetail');hide('longitudinal')};
 function randomCode(len=9){const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=new Uint8Array(len);crypto.getRandomValues(a);return Array.from(a,x=>alphabet[x%alphabet.length]).join('')}
 el('addStudent').onsubmit=async e=>{e.preventDefault();const name=el('studentName').value.trim();if(!name)return;try{await req('ecoquiz_learners','POST',{display_name:name,learner_code:randomCode(),class_code:selected.name,class_id:selected.id});el('studentName').value='';await refreshSelected()}catch(x){alert(x.message)}};
-el('newQuiz').onclick=()=>{show('editor');hide('quizDetail');el('quizTitle').value='';el('questionEditor').innerHTML='';questionsCount=0;addQuestion();el('editor').scrollIntoView({behavior:'smooth'})};
+el('newQuiz').onclick=()=>{show('editor');ecoquizSetEditorPreview(false);hide('quizDetail');el('quizTitle').value='';el('questionEditor').innerHTML='';questionsCount=0;addQuestion();el('editor').scrollIntoView({behavior:'smooth'})};
 el('closeEditor').onclick=()=>hide('editor');
 function addQuestion(){const i=el('questionEditor').querySelectorAll('.quizQ').length;questionsCount++;const div=document.createElement('div');div.className='quizQ';div.dataset.qid=i;div.innerHTML='<div class="flex"><b>Question '+(i+1)+'</b><button class="danger mini removeQuestion" type="button">Retirer</button></div><p><label>Énoncé</label><textarea class="prompt" rows="2" maxlength="800" placeholder="Question ou affirmation vraie / fausse" required></textarea></p><div class="questions-options">'+[0,1,2,3].map(j=>'<div><label>Réponse '+(j+1)+'</label><input class="option" maxlength="300" placeholder="Choix '+(j+1)+'"></div>').join('')+'</div><div class="subject"><input class="concept" type="hidden" value=""><div class="answer-choice-control"><label>Bonne réponse <span class="valid-icon" aria-hidden="true">✓</span></label><select class="correct"><option value="0">Réponse 1</option><option value="1">Réponse 2</option><option value="2">Réponse 3</option><option value="3">Réponse 4</option></select><p class="answer-tip">La réponse validée est surlignée en vert.</p></div></div><p class="explanation-row"><label>Explication après correction</label><textarea class="explanation" rows="2" maxlength="700"></textarea></p>';el('questionEditor').append(div);div.querySelector('.removeQuestion').onclick=()=>div.remove()}
 el('addQuestion').onclick=()=>addQuestion();
@@ -688,9 +717,71 @@ async function linkAutomaticConcepts(questionCards,questions){
  }
 }
 
+
+/* Aperçu professeur uniquement : aucune publication ni enregistrement. */
+function ecoquizPreviewMarkup(title,items){
+ const cleanTitle=esc(title||'Quiz sans titre');
+ const missing=items.filter(x=>!x.prompt||x.options.some(o=>!String(o||'').trim())).length;
+ let html='<div class="quizPreviewIntro"><h3>'+cleanTitle+'</h3>'
+  +'<p>'+items.length+' question'+(items.length>1?'s':'')+' · Aperçu réservé à l’enseignant · Aucune réponse envoyée aux élèves</p>'
+  +(missing?'<p style="color:#b91c1c;font-weight:700">Attention : '+missing+' question(s) incomplète(s).</p>':'')
+  +'</div>';
+ if(!items.length)return html+'<p class="quizPreviewEmpty">Aucune question à afficher.</p>';
+ return html+items.map((q,i)=>{
+  const choices=q.options.map((o,j)=>'<div class="quizPreviewOption'+(j===q.correct?' is-answer':'')+(!String(o||'').trim()?' quizPreviewMissing':'')+'"><b>'+String.fromCharCode(65+j)+'.</b> '+esc(o||'Réponse manquante')+(j===q.correct?' ✓':'')+'</div>').join('');
+  return '<section class="quizPreviewQuestion"><h4>Question '+(i+1)+'</h4>'
+   +'<div class="quizPreviewPrompt">'+esc(q.prompt||'Énoncé manquant')+'</div>'
+   +'<div class="quizPreviewOptions">'+choices+'</div>'
+   +(q.explanation?'<div class="quizPreviewExplanation"><b>Explication :</b> '+esc(q.explanation)+'</div>':'')
+   +'</section>';
+ }).join('');
+}
+function ecoquizEditorPreviewData(){
+ return [...el('questionEditor').querySelectorAll('.quizQ')].map(q=>({
+  prompt:q.querySelector('.prompt')?.value.trim()||'',
+  options:[...q.querySelectorAll('.option')].map(x=>x.value.trim()).filter((v,i,a)=>v||i<2),
+  correct:Number(q.querySelector('.correct')?.value||0),
+  explanation:q.querySelector('.explanation')?.value.trim()||''
+ }));
+}
+function ecoquizSetEditorPreview(open){
+ el('questionEditor').classList.toggle('hide',open);
+ el('editorPreviewPanel').classList.toggle('hide',!open);
+ el('editQuestionsTab').classList.toggle('active',!open);
+ el('previewQuestionsTab').classList.toggle('active',open);
+ el('editQuestionsTab').setAttribute('aria-pressed',String(!open));
+ el('previewQuestionsTab').setAttribute('aria-pressed',String(open));
+ el('addQuestion').classList.toggle('hide',open);
+ el('previewBeforeSave').classList.toggle('hide',open);
+ if(open){
+  el('editorPreviewPanel').innerHTML=ecoquizPreviewMarkup(el('quizTitle').value.trim(),ecoquizEditorPreviewData());
+  el('editorPreviewPanel').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+}
+el('editQuestionsTab').onclick=()=>ecoquizSetEditorPreview(false);
+el('previewQuestionsTab').onclick=()=>ecoquizSetEditorPreview(true);
+el('previewBeforeSave').onclick=()=>ecoquizSetEditorPreview(true);
+el('savedQuizPreviewToggle').onclick=async()=>{
+ const panel=el('savedQuizPreviewPanel');
+ if(!panel.classList.contains('hide')){hide('savedQuizPreviewPanel');el('savedQuizPreviewToggle').textContent='◉ Aperçu général avant partage';return}
+ if(!quizSelected)return;
+ const quizId=quizSelected.id;
+ panel.innerHTML='<p class="muted">Chargement des questions…</p>';
+ show('savedQuizPreviewPanel');
+ try{
+  const qs=await req('ecoquiz_quiz_questions?select=prompt,options,correct_index,explanation,item_order&quiz_id=eq.'+quizId+'&order=item_order.asc');
+  if(quizSelected?.id!==quizId)return;
+  panel.innerHTML=ecoquizPreviewMarkup(quizSelected.title,qs.map(q=>({
+   prompt:q.prompt,options:Array.isArray(q.options)?q.options:[],
+   correct:Number(q.correct_index||0),explanation:q.explanation||''
+  })));
+  el('savedQuizPreviewToggle').textContent='Masquer l’aperçu';
+ }catch(e){panel.innerHTML='<p class="notice error">Impossible d’afficher l’aperçu : '+esc(e.message)+'</p>'}
+};
+
 el('saveQuiz').onclick=async()=>{const title=el('quizTitle').value.trim(),list=[...el('questionEditor').querySelectorAll('.quizQ')];if(!title||!list.length){alert('Titre et questions obligatoires');return}const questions=[];for(const item of list){const prompt=item.querySelector('.prompt').value.trim(),opts=[...item.querySelectorAll('.option')].map(x=>x.value.trim()),correct=Number(item.querySelector('.correct').value),concept=item.querySelector('.concept').value,explanation=item.querySelector('.explanation').value.trim();if(!prompt||opts.some(x=>!x)){alert('Complète chaque énoncé et toutes les réponses affichées');return}questions.push({prompt,options:opts,correct_index:correct,concept_id:concept||null,explanation})}if(questions.length>50){alert('Maximum 50 questions par quiz');return}el('saveQuiz').disabled=true;el('editorMsg').textContent='Enregistrement…';try{await linkAutomaticConcepts(list,questions);const inserted=await req('ecoquiz_quizzes','POST',{class_id:selected.id,title,class_code:selected.name,join_code:randomCode(8),published:false});const quiz=inserted[0];await req('ecoquiz_quiz_questions','POST',questions.map((q,i)=>({...q,quiz_id:quiz.id,item_order:i+1})));el('editorMsg').textContent='Quiz enregistré.';hide('editor');await refreshSelected();await openQuiz(quiz.id)}catch(e){el('editorMsg').textContent='Erreur : '+e.message}finally{el('saveQuiz').disabled=false}};
 el('closeQuizDetail').onclick=()=>hide('quizDetail');
-async function openQuiz(id){window.EcoQuizPronoteExport?.clear();quizSelected=quizzes.find(q=>q.id===id);show('quizDetail');el('quizDetailTitle').textContent=quizSelected.title;await renderQuizDetail();el('quizDetail').scrollIntoView({behavior:'smooth',block:'start'})}
+async function openQuiz(id){hide('savedQuizPreviewPanel');el('savedQuizPreviewToggle').textContent='◉ Aperçu général avant partage';window.EcoQuizPronoteExport?.clear();quizSelected=quizzes.find(q=>q.id===id);show('quizDetail');el('quizDetailTitle').textContent=quizSelected.title;await renderQuizDetail();el('quizDetail').scrollIntoView({behavior:'smooth',block:'start'})}
 async function renderQuizDetail(){const q=quizSelected;el('quizStatus').textContent=q.published?'Quiz ouvert':'Quiz fermé';el('togglePublish').textContent=q.published?'Fermer le quiz':'Partager · générer le QR code';el('togglePublish').onclick=async()=>{await req('ecoquiz_quizzes?id=eq.'+q.id,'PATCH',{published:!q.published});q.published=!q.published;await renderQuizDetail();await refreshSelected()};el('sharing').classList.toggle('hide',!q.published);if(q.published){const url=new URL('./participer.html',location.href);url.searchParams.set('code',q.join_code);el('joinCode').textContent=q.join_code;el('quizUrl').href=url.href;el('quizUrl').textContent=url.href;el('qrArea').innerHTML='';if(typeof QRCode==='function')new QRCode(el('qrArea'),{text:url.href,width:180,height:180});el('copyQuizLink').onclick=()=>navigator.clipboard.writeText(url.href)}await renderQuizResults();window.EcoQuizPronoteExport?.setData({quiz:q,className:selected.name,students,attempts})}
 /* Classement alphabétique par NOM, même si le prénom est affiché en premier.
    Ex. « Aya ACHOUR BELMAMOUN » → « ACHOUR BELMAMOUN ».
