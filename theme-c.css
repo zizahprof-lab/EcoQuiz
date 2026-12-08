@@ -1,0 +1,118 @@
+/* ÉcoQuiz · Direction C « Ludique et colorée » (décembre 2026)
+   Chargée après theme-b.css : elle ne change que l'apparence. */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap');
+
+:root{
+ --eq-night:#7c3aed;        /* bandeau violet */
+ --eq-indigo:#7c3aed;       /* action principale */
+ --eq-indigo-dark:#5b21b6;
+ --eq-indigo-soft:#f3e8ff;
+ --eq-line:#ede9fe;
+ --eq-ground:#fff7ed;       /* crème */
+ --eq-ink:#2a1f4a;
+ --eq-muted:#5f5480;
+ --eq-pink:#fde047;         /* « Quiz » en jaune */
+ --eq-yellow:#fde047;
+ --eq-orange:#f97316;
+ --fun:'Fredoka','Plus Jakarta Sans',Arial,sans-serif;
+ background:var(--eq-ground) !important;
+}
+header{background:#7c3aed !important;border-radius:0 0 26px 26px}
+header a,header strong{font-family:var(--fun) !important;font-weight:700 !important}
+header a span,header strong span{color:var(--eq-yellow) !important}
+h1{font-family:var(--fun);font-weight:700;letter-spacing:0}
+.card{box-shadow:0 6px 0 #fed7aa,0 14px 30px rgba(124,58,237,.06) !important;border-radius:22px !important}
+button{border-radius:14px}
+.pill,.tag{background:#ffedd5 !important;color:#9a3412 !important}
+
+/* ================= ÉLÈVE ================= */
+body.eq-student .ecuBar{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+body.eq-student .ecuFace{display:inline-block;flex:none;width:56px;height:56px}
+body.eq-student .ecuBubble{flex:1;margin:0;background:#f3e8ff;color:var(--eq-ink);border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:14px;font-weight:700;line-height:1.4}
+body.eq-student .studentGreeting{display:none !important}
+body.eq-student #counter{font-family:var(--fun);font-size:22px;color:var(--eq-ink)}
+body.eq-student .progress{height:12px;background:#f3e8ff}
+body.eq-student .progress div{background:var(--eq-yellow) !important;box-shadow:inset 0 -3px 0 #eab308}
+body.eq-student #question{font-size:20px;font-weight:800}
+body.eq-student .option{border:0 !important;border-radius:18px !important;box-shadow:0 5px 0 #c4b5fd;transition:transform .08s}
+body.eq-student .option:active{transform:translateY(3px);box-shadow:0 2px 0 #c4b5fd}
+body.eq-student #options .option:nth-child(4n+2){box-shadow:0 5px 0 #fdba74}
+body.eq-student #options .option:nth-child(4n+3){box-shadow:0 5px 0 #6ee7b7}
+body.eq-student #options .option:nth-child(4n+4){box-shadow:0 5px 0 #f9a8d4}
+body.eq-student #options .option:nth-child(4n+2) .eqLetter{background:#ffedd5;color:#c2410c}
+body.eq-student #options .option:nth-child(4n+3) .eqLetter{background:#d1fae5;color:#047857}
+body.eq-student #options .option:nth-child(4n+4) .eqLetter{background:#fce7f3;color:#be185d}
+body.eq-student #options .option .eqLetter{background:#ede9fe;color:#6d28d9}
+body.eq-student #options .option.selected{background:#7c3aed !important;color:#fff !important;box-shadow:0 5px 0 #5b21b6 !important}
+body.eq-student #options .option.selected .eqLetter{background:var(--eq-yellow);color:#422006}
+body.eq-student #next,body.eq-student #start{background:var(--eq-orange) !important;box-shadow:0 6px 0 #c2410c;border-radius:18px !important}
+body.eq-student #next:active,body.eq-student #start:active{transform:translateY(3px);box-shadow:0 3px 0 #c2410c}
+body.eq-student #search{background:var(--eq-orange);box-shadow:0 5px 0 #c2410c;border-radius:16px}
+
+/* Fin du quiz */
+body.eq-student #final{text-align:center}
+body.eq-student .ecuFinal{position:relative;display:flex;justify-content:center;margin:4px 0 10px}
+body.eq-student .ecuBig{width:96px;height:96px}
+body.eq-student #final.isParty .confetti{position:absolute;inset:0 0 auto;height:60px;background:
+ radial-gradient(circle,#fde047 0 4px,transparent 5px) 10% 30%/1px 1px no-repeat,
+ radial-gradient(circle,#f9a8d4 0 4px,transparent 5px) 85% 20%/1px 1px no-repeat;
+ pointer-events:none}
+body.eq-student #final.isParty .confetti::before,body.eq-student #final.isParty .confetti::after{content:"";position:absolute;width:10px;height:5px;border-radius:2px}
+body.eq-student #final.isParty .confetti::before{left:18%;top:10px;background:#fde047;transform:rotate(25deg);box-shadow:60px 22px 0 #6ee7b7,230px 6px 0 #fdba74,280px 30px 0 #93c5fd}
+body.eq-student #final.isParty .confetti::after{right:18%;top:28px;background:#f9a8d4;transform:rotate(-20deg);box-shadow:-60px -16px 0 #c4b5fd,-210px 8px 0 #fde047}
+body.eq-student #final h1{font-size:30px;margin:4px 0 6px}
+body.eq-student .finalStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 12px}
+body.eq-student .statTile{background:#fff;border-radius:18px;padding:12px;box-shadow:0 5px 0 #c4b5fd;display:flex;flex-direction:column;gap:2px}
+body.eq-student .statStreak{box-shadow:0 5px 0 #fdba74}
+body.eq-student .statTile span{font-size:12px;font-weight:700;color:var(--eq-muted)}
+body.eq-student .statTile strong{font-family:var(--fun);font-size:34px;color:#6d28d9}
+body.eq-student .statStreak strong{color:#c2410c}
+body.eq-student .statTile small{font-size:18px;color:#8b7fb0}
+body.eq-student .finalProgress{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 5px 0 #6ee7b7;margin:0 0 14px;text-align:left}
+body.eq-student .finalProgressTitle{margin:0 0 8px;font-size:13px;font-weight:800}
+body.eq-student .bars{display:flex;align-items:flex-end;gap:12px;height:90px}
+body.eq-student .barCol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+body.eq-student .bar{width:100%;background:#ddd6fe;border-radius:8px 8px 4px 4px}
+body.eq-student .barCol.isLast .bar{background:#7c3aed}
+body.eq-student .barVal,body.eq-student .barDay{font-size:11px;color:var(--eq-muted);font-weight:700}
+body.eq-student .barCol.isLast .barVal{color:#6d28d9}
+body.eq-student .correctionTitle{text-align:left;font-size:18px;margin:18px 0 4px}
+body.eq-student #trainingCorrection{text-align:left}
+body.eq-student .correction{border-radius:16px !important}
+@media(prefers-reduced-motion:reduce){body.eq-student .option{transition:none}}
+
+/* ================= PROFESSEUR ================= */
+body.eq-teacher header{border-radius:0 0 26px 26px}
+body.eq-teacher .eqHello{color:var(--eq-yellow) !important;font-family:var(--fun);font-size:16px !important}
+body.eq-teacher header .ecuMini{display:inline-block;width:38px;height:38px;vertical-align:middle;margin-right:4px}
+body.eq-teacher button:not(.secondary):not(.danger):not(.modeOption):not(.classTile):not(.moreOptions):not(.rosterView){box-shadow:0 4px 0 #5b21b6}
+body.eq-teacher .classTile{border-radius:22px !important;padding:0 !important;box-shadow:0 6px 0 var(--famShade,#c4b5fd) !important;background:var(--famBg,#ede9fe) !important}
+body.eq-teacher .classTile:hover{transform:translateY(-2px)}
+body.eq-teacher .classTile .classCover{background:transparent !important;height:auto;justify-content:flex-start;padding:16px 16px 0}
+body.eq-teacher .classTile .classBook{display:none}
+body.eq-teacher .classTile .classTag{display:none}
+body.eq-teacher .classTile .famIcon{width:46px;height:46px;border-radius:14px;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+body.eq-teacher .classTile .classTileTitle{display:block;font-family:var(--fun);font-size:26px;font-weight:700;color:var(--famInk,#2a1f4a);padding:10px 16px 0}
+body.eq-teacher .classTile .classTileMeta{display:block;padding:2px 16px 16px;color:var(--famInk,#2a1f4a);font-weight:600;opacity:.85}
+body.eq-teacher .classFam-rose{--famBg:#fbcfe8;--famShade:#f472b6;--famInk:#500724}
+body.eq-teacher .classFam-orange{--famBg:#fed7aa;--famShade:#fb923c;--famInk:#431407}
+body.eq-teacher .classFam-vert{--famBg:#bbf7d0;--famShade:#4ade80;--famInk:#052e16}
+body.eq-teacher .classFam-bleu{--famBg:#bae6fd;--famShade:#38bdf8;--famInk:#082f49}
+body.eq-teacher .classFam-turquoise{--famBg:#99f6e4;--famShade:#2dd4bf;--famInk:#042f2e}
+body.eq-teacher .classFam-indigo{--famBg:#ede9fe;--famShade:#c4b5fd;--famInk:#2e1065}
+body.eq-teacher .metric,body.eq-teacher .quiz-row{box-shadow:0 5px 0 #ede9fe !important}
+body.eq-teacher #modeBlock button.modeOption[data-mode=training].is-active{background:#f3e8ff !important;border-color:#7c3aed !important;color:#5b21b6 !important}
+
+/* ================= ACCUEIL ================= */
+body.eq-home .door.teacher{background:#7c3aed !important}
+body.eq-home .door.teacher p{color:#ede9fe}
+body.eq-home .door{box-shadow:0 6px 0 #fed7aa !important;border-radius:22px !important}
+body.eq-home .student .btn{background:var(--eq-orange) !important;box-shadow:0 5px 0 #c2410c}
+body.eq-home .teacher .btn{color:#5b21b6 !important}
+body.eq-home h1{font-family:var(--fun)}
+body.eq-home .ecuHome{width:64px;height:64px;float:right}
+body.eq-student .finalStats{grid-template-columns:minmax(0,1fr);max-width:220px;margin-left:auto;margin-right:auto}
+body.eq-student .finalStats.hasStreak{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+body.eq-student .statStreak strong{font-size:28px}
+body.eq-home .brand{font-family:var(--fun)}
+body.eq-home .brand span{color:var(--eq-yellow) !important}

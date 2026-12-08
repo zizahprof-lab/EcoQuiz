@@ -13,17 +13,17 @@
 .examResetNotice{border:1px solid #f8cba0;border-left:5px solid #d97706;border-radius:9px;padding:14px 15px;background:#fff7ed;color:#873c12;margin:15px 0;font-size:14px;line-height:1.5}
 .examResetNotice strong{display:block;color:#9a3412;margin-bottom:4px}
 .examQuizReminder{font-size:11px;color:#8a5a22;background:#fff8ec;border-radius:6px;padding:7px 9px;margin:10px 0}
-</style><link rel="stylesheet" href="./theme-b.css"></head><body class="eq-student"><header><a href="./">Éco<span style="color:#b95288">Quiz</span></a></header><main><section class="card" id="entrance"><span class="pill">Quiz de classe</span><h1>Participer à une évaluation</h1><p class="muted">Saisis le code du quiz indiqué par ton professeur.</p><label>Code de l'évaluation</label><input id="join" placeholder="Ex. BBE4E79A" maxlength="15" autocomplete="off"><button id="search" style="margin-top:15px">Accéder au quiz →</button><p class="error" id="joinError"></p></section>
+</style><link rel="stylesheet" href="./theme-b.css"><link rel="stylesheet" href="./theme-c.css"></head><body class="eq-student"><header><a href="./">Éco<span style="color:#b95288">Quiz</span></a></header><main><section class="card" id="entrance"><span class="pill">Quiz de classe</span><h1>Participer à une évaluation</h1><p class="muted">Saisis le code du quiz indiqué par ton professeur.</p><label>Code de l'évaluation</label><input id="join" placeholder="Ex. BBE4E79A" maxlength="15" autocomplete="off"><button id="search" style="margin-top:15px">Accéder au quiz →</button><p class="error" id="joinError"></p></section>
 <section id="identity" class="card hide"><span class="pill" id="className"></span><h1 id="quizTitle"></h1><p>Pour retrouver tes résultats d'un quiz à l'autre, utilise ton <b>code élève personnel</b>, remis par ton professeur.</p><p class="orderNotice">↝ Les questions sont mélangées pour chaque élève, mais évaluées de la même façon.</p>
 <div class="examSecurityNotice"><strong>Attention, quiz surveillé :</strong> si tu changes d’onglet, ouvres une autre application ou quittes le navigateur, le quiz sera remis à zéro. Toutes tes réponses en cours seront perdues. Reste sur cette page jusqu’à la validation.</div>
 <div id="examResetNotice" class="examResetNotice hide" role="alert"><strong>Quiz réinitialisé</strong>Tu as quitté la page pendant le quiz. Les réponses en cours n’ont pas été enregistrées. Saisis ton code et recommence depuis la question 1.</div>
 <label>Code élève</label><input id="learner" maxlength="18" placeholder="Ton code personnel" autocomplete="off"><p><button id="start">Commencer</button></p><p id="identityError" class="error"></p><p class="muted">Tes réponses et ta note sont enregistrées pour ton professeur uniquement, jusqu’à la fin de l’année scolaire. Pour toute question sur tes données, adresse-toi à ton professeur ou à la direction du lycée.</p></section>
-<section id="quiz" class="card hide"><div class="studentGreeting" id="studentGreeting" role="status" aria-live="polite">
+<section id="quiz" class="card hide"><div class="ecuBar" aria-live="polite"><span class="ecuFace" id="ecuQuiz" aria-hidden="true"></span><p class="ecuBubble" id="ecuSays">C’est parti !</p></div><div class="studentGreeting" id="studentGreeting" role="status" aria-live="polite">
   <span class="studentGreetingEyebrow">ÉCOQUIZ · PRÊT POUR TON ÉVALUATION</span>
   <p class="studentGreetingHeadline" id="welcomeName">Bienvenue !</p>
   <p class="studentGreetingWish"><strong>M. Zizah</strong> te souhaite bon courage pour ce quiz !</p>
  </div><div class="muted" id="counter"></div><p class="examQuizReminder">Reste sur cette page jusqu’à la validation : changer d’onglet ou d’application remettra le quiz à zéro.</p><div class="progress"><div id="bar"></div></div><h2 id="question"></h2><div id="options"></div><p><button id="next" disabled>Question suivante →</button></p><p id="submitError" class="error"></p></section>
-<section id="final" class="card hide" role="status" aria-live="polite"><span class="pill" id="finalPill">Évaluation terminée</span><h1 id="result">Tes réponses ont bien été enregistrées !</h1><p id="finalInfo">Merci pour ta participation.</p><p class="muted" id="finalMuted">Ton professeur consultera tes résultats. Aucune note n’est affichée ici.</p><div id="trainingCorrection" class="hide"></div><a href="./">Retour à ÉcoQuiz</a></section></main>
+<section id="final" class="card hide" role="status" aria-live="polite"><div class="ecuFinal" aria-hidden="true"><span class="confetti"></span><span class="ecuFace ecuBig" id="ecuFinal"></span></div><span class="pill" id="finalPill">Évaluation terminée</span><h1 id="result">Tes réponses ont bien été enregistrées !</h1><p id="finalInfo">Merci pour ta participation.</p><p class="muted" id="finalMuted">Ton professeur consultera tes résultats. Aucune note n’est affichée ici.</p><div id="finalStats" class="finalStats hide"><div class="statTile statNote"><span>Ta note</span><strong id="statNote">—</strong></div><div class="statTile statStreak hide" id="streakTile"><span>Ta série</span><strong id="statStreak">—</strong></div></div><div id="finalProgress" class="finalProgress hide"><p class="finalProgressTitle">Ta progression sur ce quiz</p><div class="bars" id="progressBars" role="img"></div></div><h2 id="correctionTitle" class="correctionTitle hide">La correction</h2><div id="trainingCorrection" class="hide"></div><a href="./">Retour à ÉcoQuiz</a></section></main>
 <script>
 'use strict';
 const BASE='https://gxqepioanisijaszucwz.supabase.co',KEY='sb_publishable_M1QcweNM2782kXp1LmhMNA_VKQBr8SK',el=id=>document.getElementById(id);
@@ -103,6 +103,7 @@ el('start').onclick=async()=>{
   if(!studentName)throw Error('Impossible de vérifier ton identité. Réessaie.');
   // Le nom vient du registre de classe, jamais d'une saisie libre.
   el('welcomeName').textContent='Bienvenue, '+studentName+' !';
+  firstName=studentName.split(/\s+/)[0]||'';
   displayOrder=shuffleQuestionOrder(quiz.questions.length);
   optionOrders=[];
   answers=[];
@@ -112,6 +113,7 @@ el('start').onclick=async()=>{
   examSubmitting=false;
   leftDuringSubmission=false;
   hide('examResetNotice');
+  el('ecuQuiz').innerHTML=ecuSvg('happy');
   hide('identity');
   show('quiz');
   display();
@@ -138,7 +140,7 @@ function optionOrderFor(visibleIndex,options){
  }
  return optionOrders[visibleIndex];
 }
-function display(){el('studentGreeting').classList.toggle('hide',index!==0);const q=quiz.questions[displayOrder[index]];el('counter').textContent='Question '+(index+1)+' sur '+quiz.questions.length;el('bar').style.width=Math.round(index/quiz.questions.length*100)+'%';el('question').textContent=q.prompt;el('options').replaceChildren();const shown=optionOrderFor(index,q.options);el('options').classList.toggle('eqTiles',shown.length<=4&&q.options.every(o=>String(o??'').length<=40));shown.forEach((original,pos)=>{const b=document.createElement('button');b.type='button';b.className='option'+(answers[index]===original?' selected':'');b.setAttribute('aria-pressed',String(answers[index]===original));const letter=document.createElement('span');letter.className='eqLetter';letter.setAttribute('aria-hidden','true');letter.textContent='ABCDEFGH'[pos]||'';const label=document.createElement('span');label.textContent=q.options[original];b.append(letter,label);b.onclick=()=>{answers[index]=original;display()};el('options').append(b)});el('next').disabled=answers[index]===undefined;el('next').textContent=index===quiz.questions.length-1?'Valider mon quiz':'Question suivante →'};
+function display(){el('studentGreeting').classList.toggle('hide',index!==0);el('ecuSays').textContent=ecuMessage();const q=quiz.questions[displayOrder[index]];el('counter').textContent='Question '+(index+1)+' sur '+quiz.questions.length;el('bar').style.width=Math.round(index/quiz.questions.length*100)+'%';el('question').textContent=q.prompt;el('options').replaceChildren();const shown=optionOrderFor(index,q.options);el('options').classList.toggle('eqTiles',shown.length<=4&&q.options.every(o=>String(o??'').length<=40));shown.forEach((original,pos)=>{const b=document.createElement('button');b.type='button';b.className='option'+(answers[index]===original?' selected':'');b.setAttribute('aria-pressed',String(answers[index]===original));const letter=document.createElement('span');letter.className='eqLetter';letter.setAttribute('aria-hidden','true');letter.textContent='ABCDEFGH'[pos]||'';const label=document.createElement('span');label.textContent=q.options[original];b.append(letter,label);b.onclick=()=>{answers[index]=original;display()};el('options').append(b)});el('next').disabled=answers[index]===undefined;el('next').textContent=index===quiz.questions.length-1?'Valider mon quiz':'Question suivante →'};
 el('next').onclick=async()=>{
  if(!examOngoing||examSubmitting||answers[index]===undefined)return;
  if(index<quiz.questions.length-1){index++;display();return}
@@ -159,6 +161,7 @@ el('next').onclick=async()=>{
   leftDuringSubmission=false;
   el('submitError').textContent='';
   el('result').textContent='Tes réponses ont bien été enregistrées !';
+  el('ecuFinal').innerHTML=ecuSvg('happy');
   hide('quiz');show('final');
   await showTrainingCorrection();
  }catch(e){
@@ -172,6 +175,60 @@ el('next').onclick=async()=>{
   }
  }
 };
+
+/* Écu, la mascotte d'ÉcoQuiz (dessin original). mood : 'happy' | 'party' */
+function ecuSvg(mood){
+ const eyes=mood==='party'
+  ?'<path d="M20 28 q4 -5 8 0" fill="none" stroke="#2a1f4a" stroke-width="3" stroke-linecap="round"/><path d="M36 28 q4 -5 8 0" fill="none" stroke="#2a1f4a" stroke-width="3" stroke-linecap="round"/>'
+  :'<circle cx="24" cy="29" r="3.6" fill="#2a1f4a"/><circle cx="40" cy="29" r="3.6" fill="#2a1f4a"/><circle cx="25.2" cy="27.8" r="1.2" fill="#fff"/><circle cx="41.2" cy="27.8" r="1.2" fill="#fff"/>';
+ const mouth=mood==='party'
+  ?'<path d="M22 36 q10 11 20 0 z" fill="#2a1f4a"/><path d="M27 41 q5 3 10 0" fill="#fb7185"/>'
+  :'<path d="M24 38 q8 7 16 0" fill="none" stroke="#2a1f4a" stroke-width="3" stroke-linecap="round"/>';
+ return '<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="34" r="29" fill="#d97706"/><circle cx="32" cy="32" r="27" fill="#fbbf24"/><circle cx="32" cy="32" r="21" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="3 3"/>'+eyes+mouth+'<circle cx="17" cy="36" r="3" fill="#fb7185" opacity=".7"/><circle cx="47" cy="36" r="3" fill="#fb7185" opacity=".7"/></svg>';
+}
+let firstName='';
+const ECU_CHEERS=['Prends ton temps, lis bien chaque proposition.','Tu avances bien !','Concentre-toi, tu peux le faire.','Relis la question si tu hésites.','Encore un effort, ça avance !'];
+function ecuMessage(){
+ const n=quiz?.questions?.length||1;
+ if(index===0)return 'Bienvenue'+(firstName?' '+firstName:'')+' ! M. Zizah te souhaite bon courage.';
+ if(index===n-1)return 'Dernière question, tu y es presque !';
+ if(index===Math.floor(n/2))return 'Tu es à mi-parcours, continue comme ça !';
+ return ECU_CHEERS[index%ECU_CHEERS.length];
+}
+function finalTitle(score,max){
+ const pct=max?score/max:0, who=firstName?' '+firstName:'';
+ if(pct>=0.8)return 'Bravo'+who+' !';
+ if(pct>=0.5)return 'Bien joué'+who+' !';
+ return 'Courage'+who+', on continue !';
+}
+/* Série et progression : seulement si la fonction Supabase est installée
+   et que le quiz est en mode entraînement. Sinon, rien ne s'affiche. */
+async function showProgress(){
+ let data;
+ try{data=await rpc('ecoquiz_student_progress',{p_join_code:code,p_learner_code:learner})}catch(_){return}
+ if(!data||data.available!==true)return;
+ const streak=Number(data.streak_days)||0;
+ el('statStreak').textContent=streak>0?streak+(streak>1?' jours':' jour'):'—';
+ if(streak>0){show('streakTile');el('finalStats').classList.add('hasStreak')}
+ const list=(Array.isArray(data.attempts)?data.attempts:[]).slice(-5);
+ if(list.length>=2){
+  const box=el('progressBars');box.replaceChildren();
+  const labels=[];
+  list.forEach((a,i)=>{
+   const pct=a.max_score?a.score/a.max_score:0,last=i===list.length-1;
+   const d=new Date(a.completed_at);
+   const day=last?'Auj.':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+   const col=document.createElement('div');col.className='barCol'+(last?' isLast':'');
+   const v=document.createElement('span');v.className='barVal';v.textContent=a.score;
+   const bar=document.createElement('div');bar.className='bar';bar.style.height=Math.max(8,Math.round(pct*56))+'px';
+   const t=document.createElement('span');t.className='barDay';t.textContent=day;
+   col.append(v,bar,t);box.append(col);
+   labels.push(a.score+' sur '+a.max_score+' ('+day+')');
+  });
+  box.setAttribute('aria-label','Tes notes : '+labels.join(', '));
+  show('finalProgress');
+ }
+}
 /* Mode entraînement : la correction n'est demandée qu'après l'enregistrement.
    Le serveur ne la renvoie que si le professeur a activé ce mode pour le quiz.
    Sans le script SQL (fonction absente) ou en mode évaluation : rien ne change. */
@@ -181,9 +238,14 @@ async function showTrainingCorrection(){
  let data;
  try{data=await rpc('ecoquiz_student_correction',{p_join_code:code,p_learner_code:learner})}catch(_){return}
  if(!data||data.available!==true||!Array.isArray(data.items))return;
- el('result').textContent='Quiz terminé : '+data.score+' / '+data.max_score;
+ el('result').textContent=finalTitle(data.score,data.max_score);
+ el('ecuFinal').innerHTML=ecuSvg('party');
+ el('final').classList.add('isParty');
+ el('statNote').innerHTML='';el('statNote').append(String(data.score));const of=document.createElement('small');of.textContent=' / '+data.max_score;el('statNote').append(of);
+ show('finalStats');show('correctionTitle');
+ showProgress();
  el('finalPill').textContent='Entraînement terminé';
- el('finalInfo').textContent='Mode entraînement : voici la correction. Lis bien les explications.';
+ el('finalInfo').textContent='Regarde ta correction ci-dessous et lis bien les explications : c’est comme ça qu’on retient.';
  el('finalMuted').textContent='';
  data.items.forEach((item,i)=>{
   const opts=Array.isArray(item.options)?item.options:[];
