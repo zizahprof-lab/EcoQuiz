@@ -1,0 +1,114 @@
+/* ÉcoQuiz · Direction B « Moderne et contrasté » (décembre 2026)
+   Feuille chargée APRÈS les styles de chaque page : elle ne change que
+   l'apparence (couleurs, typographie, formes), jamais le fonctionnement. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --eq-night:#1e1b4b;      /* bandeaux, textes forts */
+ --eq-indigo:#4338ca;     /* action principale */
+ --eq-indigo-dark:#3730a3;
+ --eq-indigo-soft:#eef2ff;
+ --eq-line:#e0e7ff;
+ --eq-ground:#f4f3fb;     /* fond de page */
+ --eq-ink:#1e1b4b;
+ --eq-muted:#4c4a6b;
+ --eq-pink:#f9a8d4;
+ --eq-green-bg:#d1fae5;--eq-green:#065f46;
+ --eq-red-bg:#ffe4e6;--eq-red:#9f1239;
+ font-family:'Plus Jakarta Sans',Arial,sans-serif !important;
+ background:var(--eq-ground) !important;
+ color:var(--eq-ink) !important;
+}
+body{background:var(--eq-ground);color:var(--eq-ink)}
+button,input,select,textarea{font-family:'Plus Jakarta Sans',Arial,sans-serif !important}
+h1,h2,h3{color:var(--eq-ink);letter-spacing:-.2px}
+h1{font-weight:800}
+.muted{color:var(--eq-muted)}
+a{color:var(--eq-indigo)}
+
+/* ---------- En-tête bleu nuit (toutes les pages) ---------- */
+header{background:var(--eq-night) !important;border-bottom:0 !important;color:#fff}
+header a,header strong{color:#fff !important}
+header a span,header strong span{color:var(--eq-pink) !important}
+header .muted{color:#c7d2fe !important}
+header .row a{color:#e0e7ff !important;font-weight:700}
+header button.secondary{background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.28) !important;color:#fff !important}
+
+/* ---------- Cartes, champs, boutons ---------- */
+.card{border:0 !important;border-radius:18px !important;box-shadow:0 10px 28px rgba(30,27,75,.08) !important}
+input,select,textarea{border:1.5px solid var(--eq-line) !important;border-radius:12px !important;color:var(--eq-ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid #c7d2fe;outline-offset:1px;border-color:var(--eq-indigo) !important}
+button{background:var(--eq-indigo);border-color:var(--eq-indigo);border-radius:12px;font-weight:700}
+button:hover{background:var(--eq-indigo-dark)}
+button.secondary,.secondary{background:#fff !important;color:var(--eq-ink) !important;border:1.5px solid var(--eq-line) !important}
+button.secondary:hover,.secondary:hover{background:var(--eq-indigo-soft) !important}
+.danger{background:#fff !important;color:var(--eq-red) !important;border:1.5px solid #fecdd3 !important}
+.pill,.tag{background:var(--eq-indigo-soft) !important;color:var(--eq-indigo-dark) !important;border-radius:999px !important;font-weight:700}
+.error{color:#b4233c}
+
+/* ================= PAGE ÉLÈVE (participer.html) ================= */
+body.eq-student main{max-width:640px}
+body.eq-student .option{margin:0;min-height:64px;padding:12px 14px;display:flex;align-items:center;gap:12px;
+ background:#fff;border:2px solid var(--eq-line);border-radius:16px;color:var(--eq-ink);font-size:15px;font-weight:600;text-align:left}
+body.eq-student .option:hover{background:var(--eq-indigo-soft)}
+body.eq-student .option .eqLetter{flex:none;width:30px;height:30px;border-radius:9px;background:var(--eq-line);color:var(--eq-indigo-dark);
+ font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+body.eq-student .option.selected{background:var(--eq-indigo);border-color:var(--eq-indigo);color:#fff;box-shadow:0 8px 18px rgba(67,56,202,.28)}
+body.eq-student .option.selected .eqLetter{background:#fff}
+body.eq-student #options{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 6px}
+body.eq-student #options.eqTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.eq-student #options.eqTiles .option{min-height:104px;flex-direction:column;align-items:flex-start;justify-content:space-between}
+body.eq-student #question{font-size:21px;line-height:1.4;font-weight:700;margin:14px 0 4px}
+body.eq-student #counter{font-size:22px;font-weight:800;color:var(--eq-ink)}
+body.eq-student .progress{height:8px;background:var(--eq-line);border-radius:999px;margin:12px 0}
+body.eq-student .progress div{background:var(--eq-indigo);border-radius:999px}
+body.eq-student #next{width:100%;min-height:56px;background:var(--eq-night);border-radius:16px;font-size:16px;font-weight:800}
+body.eq-student #next:disabled{opacity:.45}
+body.eq-student #start{min-height:52px;padding:0 26px;border-radius:14px;background:var(--eq-night);font-size:16px}
+body.eq-student .studentGreeting{background:var(--eq-indigo-soft);border:0;border-left:0;border-radius:16px;box-shadow:none}
+body.eq-student .studentGreetingEyebrow{color:var(--eq-indigo-dark)}
+body.eq-student .studentGreetingHeadline{color:var(--eq-ink)}
+body.eq-student .studentGreetingWish strong{color:var(--eq-indigo)}
+body.eq-student .orderNotice{background:var(--eq-indigo-soft);border-left:0;border-radius:12px;color:var(--eq-indigo-dark)}
+body.eq-student .examSecurityNotice,body.eq-student .examResetNotice{border-radius:12px}
+body.eq-student .correction{border-left:0;border-radius:14px;background:var(--eq-green-bg);color:var(--eq-green);padding:14px 16px}
+body.eq-student .correction.bad{background:var(--eq-red-bg);color:var(--eq-red)}
+body.eq-student .correction p{color:var(--eq-ink)}
+@media(max-width:420px){body.eq-student #options.eqTiles .option{min-height:96px;font-size:14px}}
+
+/* ============== ESPACE PROFESSEUR (classes.html) ============== */
+body.eq-teacher header{padding-top:18px !important;padding-bottom:18px !important}
+body.eq-teacher header strong{font-size:24px !important;font-weight:800}
+body.eq-teacher .classTile{border:0 !important;border-radius:18px !important;box-shadow:0 8px 22px rgba(30,27,75,.08) !important}
+body.eq-teacher .classTile:hover{box-shadow:0 12px 28px rgba(30,27,75,.14) !important}
+body.eq-teacher .classCover{border-radius:18px 18px 0 0}
+body.eq-teacher .quiz-row{border:0 !important;border-radius:16px !important;box-shadow:0 4px 14px rgba(30,27,75,.06)}
+body.eq-teacher .quiz-row:hover{box-shadow:0 8px 20px rgba(30,27,75,.12)}
+body.eq-teacher .metric{background:#fff !important;border:0 !important;border-radius:16px !important;box-shadow:0 4px 14px rgba(30,27,75,.06)}
+body.eq-teacher .metric b{font-size:26px;font-weight:800;color:var(--eq-ink)}
+body.eq-teacher th{background:var(--eq-ground) !important;color:var(--eq-muted);font-weight:700}
+body.eq-teacher td,body.eq-teacher th{border-bottom-color:#eeedf7 !important}
+body.eq-teacher .code{background:var(--eq-indigo-soft) !important;color:var(--eq-indigo-dark);border-radius:8px !important}
+body.eq-teacher .ai-panel{background:#fff !important;border:1.5px solid var(--eq-line) !important;border-radius:16px !important}
+body.eq-teacher #quizDetail h2{font-size:24px;font-weight:800}
+
+/* Mode du quiz : deux cartes explicites */
+body.eq-teacher #modeBlock{background:#fff !important;border:0 !important;border-radius:16px !important;box-shadow:0 4px 14px rgba(30,27,75,.06);padding:16px 18px !important}
+body.eq-teacher #modeBlock .modeLabel{font-size:15px;color:var(--eq-ink)}
+body.eq-teacher #modeBlock .modeSwitch{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px !important;background:transparent !important;border:0 !important;padding:0 !important;flex:1 1 360px}
+body.eq-teacher #modeBlock button.modeOption{min-height:64px;padding:10px 14px !important;text-align:left;background:#fff !important;border:2px solid var(--eq-line) !important;border-radius:12px !important;color:var(--eq-ink) !important;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+body.eq-teacher #modeBlock button.modeOption small{font-size:12px;font-weight:500;color:var(--eq-muted)}
+body.eq-teacher #modeBlock button.modeOption[data-mode=evaluation].is-active{background:#ecfdf5 !important;border-color:#059669 !important;box-shadow:none !important;color:var(--eq-green) !important}
+body.eq-teacher #modeBlock button.modeOption[data-mode=training].is-active{background:var(--eq-indigo-soft) !important;border-color:var(--eq-indigo) !important;box-shadow:none !important;color:var(--eq-indigo-dark) !important}
+body.eq-teacher #modeBlock button.modeOption.is-active span::before{content:"✓ ";font-weight:800}
+body.eq-teacher #modeBlock button.modeOption span{font-weight:800}
+
+/* ================= ACCUEIL (index.html) ================= */
+body.eq-home .door{border:0 !important;border-radius:18px !important;box-shadow:0 10px 28px rgba(30,27,75,.08) !important}
+body.eq-home .door.student{border-top:0 !important}
+body.eq-home .door.teacher{border-top:0 !important;background:var(--eq-night) !important}
+body.eq-home .door.teacher h2{color:#fff}
+body.eq-home .door.teacher p{color:#c7d2fe}
+body.eq-home .student .btn{background:var(--eq-indigo) !important;border-radius:12px}
+body.eq-home .teacher .btn{background:#fff !important;color:var(--eq-night) !important;border-radius:12px}
+body.eq-home .lead{color:var(--eq-muted)}
