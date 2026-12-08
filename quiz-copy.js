@@ -36,7 +36,7 @@
   const counter=++countRequest;
   get('copySummary').textContent='Préparation de la copie…';
   try{
-   const list=await req('ecoquiz_quiz_questions?select=id&quiz_id=eq.'+quiz.id+'&limit=100');
+   const list=await req('ecoquiz_quiz_questions?select=id&quiz_id=eq.'+quiz.id+'&limit=1000');
    if(counter!==countRequest)return;
    get('copySummary').textContent=list.length+' question(s) · '+(source?.name||'Classe source')+' → '+target.name+'. Toutes les propositions, bonnes réponses, explications et notions seront reprises. La copie sera un brouillon indépendant, sans notes ni réponses d’élèves.';
   }catch(error){
