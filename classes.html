@@ -430,7 +430,7 @@ button.preview-tab.active{background:#4f46e5;border-color:#4f46e5;color:#fff}
 <div id="questionEditor"></div>
 <div id="editorPreviewPanel" class="quizPreviewPanel hide" aria-live="polite"></div>
 <div class="row" id="quizEditorActions"><button class="secondary" id="addQuestion">+ Question</button><button type="button" id="previewBeforeSave" class="secondary">◉ Voir l’aperçu</button><button id="saveQuiz">✓ Valider mon quiz</button></div><p id="editorMsg" class="muted"></p></div>
-<div class="card hide" id="quizDetail"><div class="flex"><h2 id="quizDetailTitle"></h2><div class="row"><span class="ecoMenu"><button type="button" class="moreOptions" title="Options du quiz" aria-label="Options de ce quiz" aria-haspopup="true" aria-expanded="false">⋮</button><span class="ecoMenuPanel hide"><button type="button" class="dangerMenuAction" data-delete-current="quiz">Supprimer ce quiz / test</button></span></span><button id="closeQuizDetail" class="secondary">Fermer</button></div></div><div class="row"><span id="quizStatus" class="tag"></span><button type="button" id="savedQuizPreviewToggle" class="secondary">◉ Aperçu général avant partage</button><button id="togglePublish">Ouvrir aux élèves</button></div>
+<div class="card hide" id="quizDetail"><div class="flex"><h2 id="quizDetailTitle"></h2><div class="row"><span class="ecoMenu"><button type="button" class="moreOptions" title="Options du quiz" aria-label="Options de ce quiz" aria-haspopup="true" aria-expanded="false">⋮</button><span class="ecoMenuPanel hide"><button type="button" class="dangerMenuAction" data-delete-current="quiz">Supprimer ce quiz / test</button></span></span><button id="closeQuizDetail" class="secondary">Fermer</button></div></div><div class="row"><span id="quizStatus" class="tag"></span><button type="button" id="savedQuizPreviewToggle" class="secondary">◉ Aperçu général avant partage</button><button id="togglePublish">Ouvrir aux élèves</button><button type="button" id="toggleTraining" class="secondary">Mode : …</button></div><p id="trainingInfo" class="muted small"></p>
 <div id="savedQuizPreviewPanel" class="quizPreviewPanel hide" aria-live="polite"></div>
 <div id="sharing" class="hide"><p>Code du quiz : <span id="joinCode" class="code"></span></p><div id="qrArea"></div><p><a id="quizUrl" href="#" target="_blank" rel="noopener"></a></p><button class="secondary" id="copyQuizLink">Copier le lien</button></div><div class="pronoteExportHead">
  <h3>Résultats de cette évaluation</h3>
@@ -783,7 +783,35 @@ el('savedQuizPreviewToggle').onclick=async()=>{
 el('saveQuiz').onclick=async()=>{const title=el('quizTitle').value.trim(),list=[...el('questionEditor').querySelectorAll('.quizQ')];if(!title||!list.length){alert('Titre et questions obligatoires');return}const questions=[];for(const item of list){const prompt=item.querySelector('.prompt').value.trim(),opts=[...item.querySelectorAll('.option')].map(x=>x.value.trim()),correct=Number(item.querySelector('.correct').value),concept=item.querySelector('.concept').value,explanation=item.querySelector('.explanation').value.trim();if(!prompt||opts.some(x=>!x)){alert('Complète chaque énoncé et toutes les réponses affichées');return}questions.push({prompt,options:opts,correct_index:correct,concept_id:concept||null,explanation})}if(questions.length>200){alert('Maximum 200 questions par quiz');return}el('saveQuiz').disabled=true;el('editorMsg').textContent='Enregistrement…';try{await linkAutomaticConcepts(list,questions);const inserted=await req('ecoquiz_quizzes','POST',{class_id:selected.id,title,class_code:selected.name,join_code:randomCode(8),published:false});const quiz=inserted[0];await req('ecoquiz_quiz_questions','POST',questions.map((q,i)=>({...q,quiz_id:quiz.id,item_order:i+1})));el('editorMsg').textContent='Quiz enregistré.';hide('editor');await refreshSelected();await openQuiz(quiz.id)}catch(e){el('editorMsg').textContent='Erreur : '+e.message}finally{el('saveQuiz').disabled=false}};
 el('closeQuizDetail').onclick=()=>hide('quizDetail');
 async function openQuiz(id){hide('savedQuizPreviewPanel');el('savedQuizPreviewToggle').textContent='◉ Aperçu général avant partage';window.EcoQuizPronoteExport?.clear();quizSelected=quizzes.find(q=>q.id===id);show('quizDetail');el('quizDetailTitle').textContent=quizSelected.title;await renderQuizDetail();el('quizDetail').scrollIntoView({behavior:'smooth',block:'start'})}
-async function renderQuizDetail(){const q=quizSelected;el('quizStatus').textContent=q.published?'Quiz ouvert':'Quiz fermé';el('togglePublish').textContent=q.published?'Fermer le quiz':'Partager · générer le QR code';el('togglePublish').onclick=async()=>{await req('ecoquiz_quizzes?id=eq.'+q.id,'PATCH',{published:!q.published});q.published=!q.published;await renderQuizDetail();await refreshSelected()};el('sharing').classList.toggle('hide',!q.published);if(q.published){const url=new URL('./participer.html',location.href);url.searchParams.set('code',q.join_code);el('joinCode').textContent=q.join_code;el('quizUrl').href=url.href;el('quizUrl').textContent=url.href;el('qrArea').innerHTML='';if(typeof QRCode==='function')new QRCode(el('qrArea'),{text:url.href,width:180,height:180});el('copyQuizLink').onclick=()=>navigator.clipboard.writeText(url.href)}await renderQuizResults();window.EcoQuizPronoteExport?.setData({quiz:q,className:selected.name,students,attempts})}
+async function renderQuizDetail(){const q=quizSelected;el('quizStatus').textContent=q.published?'Quiz ouvert':'Quiz fermé';el('togglePublish').textContent=q.published?'Fermer le quiz':'Partager · générer le QR code';el('togglePublish').onclick=async()=>{await req('ecoquiz_quizzes?id=eq.'+q.id,'PATCH',{published:!q.published});q.published=!q.published;await renderQuizDetail();await refreshSelected()};renderTrainingToggle(q);el('sharing').classList.toggle('hide',!q.published);if(q.published){const url=new URL('./participer.html',location.href);url.searchParams.set('code',q.join_code);el('joinCode').textContent=q.join_code;el('quizUrl').href=url.href;el('quizUrl').textContent=url.href;el('qrArea').innerHTML='';if(typeof QRCode==='function')new QRCode(el('qrArea'),{text:url.href,width:180,height:180});el('copyQuizLink').onclick=()=>navigator.clipboard.writeText(url.href)}await renderQuizResults();window.EcoQuizPronoteExport?.setData({quiz:q,className:selected.name,students,attempts})}
+
+/* Mode entraînement : correction et explications montrées à l'élève après validation.
+   Nécessite le script SQL « mode-entrainement.sql » (colonne training_mode). */
+async function renderTrainingToggle(q){
+ const btn=el('toggleTraining'),info=el('trainingInfo');
+ btn.disabled=true;btn.textContent='Mode : …';info.textContent='';
+ let mode;
+ try{
+  const rows=await req('ecoquiz_quizzes?select=training_mode&id=eq.'+q.id);
+  mode=Boolean(rows[0]?.training_mode);
+ }catch(e){
+  btn.textContent='Mode entraînement indisponible';
+  info.textContent='Lance d’abord le script SQL « mode-entrainement.sql » dans Supabase.';
+  return;
+ }
+ if(quizSelected?.id!==q.id)return;
+ btn.disabled=false;
+ btn.textContent=mode?'Mode : Entraînement ✓ (passer en Évaluation)':'Mode : Évaluation (passer en Entraînement)';
+ info.textContent=mode
+  ?'Après validation, l’élève voit sa note, la correction et tes explications.'
+  :'Après validation, l’élève ne voit ni sa note ni la correction.';
+ btn.onclick=async()=>{
+  btn.disabled=true;
+  try{await req('ecoquiz_quizzes?id=eq.'+q.id,'PATCH',{training_mode:!mode})}
+  catch(e){alert(e.message)}
+  await renderTrainingToggle(q);
+ };
+}
 /* Classement alphabétique par NOM, même si le prénom est affiché en premier.
    Ex. « Aya ACHOUR BELMAMOUN » → « ACHOUR BELMAMOUN ».
    Les noms déjà entièrement en majuscules restent classés sur leur début. */

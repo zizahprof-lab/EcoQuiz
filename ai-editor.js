@@ -243,9 +243,9 @@ async function generate(more){
    if(!Array.isArray(data.questions)||data.questions.length!==batchCount)
     throw Error('Le générateur a renvoyé '+(data.questions?.length??0)+' questions au lieu de '+batchCount+' pour ce lot. Aucune question n’a été ajoutée.');
    if(!generatedTitle)generatedTitle=String(data.title||'').trim();
-   const normalized=new Set([...existing,...items.map(q=>q.prompt)].map(q=>String(q).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim().toLowerCase()));
+   const normalized=new Set([...existing,...items.map(q=>q.prompt)].map(q=>String(q).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()));
    for(const question of data.questions){
-    const key=String(question.prompt||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim().toLowerCase();
+    const key=String(question.prompt||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
     if(!key||normalized.has(key))throw Error('Une question générée est répétée : aucun lot n’a été ajouté.');
     normalized.add(key);
    }
