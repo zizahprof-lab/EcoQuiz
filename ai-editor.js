@@ -205,7 +205,10 @@ async function generate(more){
  const source=by('aiSource').value.trim();
  const count=more?3:Number(by('aiCount').value);
  if(source.length<120){say('Importe un cours ou colle au moins 120 caractères.');return}
- if(!Number.isInteger(count)||count<1||count>30){say('Choisis de 1 à 30 questions.');return}
+ if(!Number.isInteger(count)||count<1||count>100){say('Choisis de 1 à 100 questions.');return}
+ const existingCards=document.querySelectorAll('#questionEditor .quizQ');
+ const placeholder=existingCards.length===1&&!existingCards[0].querySelector('.prompt')?.value.trim();
+ if(existingCards.length-(placeholder?1:0)+count>200){say('Maximum 200 questions pour un même quiz.');return}
  const existing=[...document.querySelectorAll('#questionEditor .prompt')]
   .map(x=>x.value.trim()).filter(Boolean);
  const generateButton=by('aiGenerate'),moreButton=by('aiMore');
@@ -213,31 +216,49 @@ async function generate(more){
  say('L’IA compose les questions et repère les bonnes réponses…');
  try{
   await auth();
-  const res=await fetch(BASE+'/functions/v1/ecoquiz-generate',{
-   method:'POST',
-   headers:{apikey:KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},
-   body:JSON.stringify({
-    source:source.slice(0,45000),
-    title:by('quizTitle').value.trim(),
-    count,
-    option_count:Number(by('aiOptions').value),
-    true_false:true,
-    true_false_ratio:0.2,
-    instructions:by('aiExtra').value,
-    existing
-   })
-  });
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok)throw Error(data.error||data.message||'Le service IA est temporairement indisponible.');
-  const items=data.questions;
-  if(!Array.isArray(items)||items.length<1)throw Error('Aucune question générée.');
+  // Génération par lots de 10 maximum : le modèle ne tronque plus les gros quiz.
+  // Ne rien ajouter à l'éditeur si un lot échoue : la version existante reste intacte.
+  const items=[];
+  let generatedTitle='';
+  const batchSize=10;
+  for(let offset=0;offset<count;offset+=batchSize){
+   const batchCount=Math.min(batchSize,count-offset);
+   say('Génération IA : questions '+(offset+1)+' à '+(offset+batchCount)+' sur '+count+'…');
+   const res=await fetch(BASE+'/functions/v1/ecoquiz-generate',{
+    method:'POST',
+    headers:{apikey:KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},
+    body:JSON.stringify({
+     source:source.slice(0,45000),
+     title:by('quizTitle').value.trim(),
+     count:batchCount,
+     option_count:Number(by('aiOptions').value),
+     true_false:true,
+     true_false_ratio:0.2,
+     instructions:by('aiExtra').value,
+     existing:[...existing,...items.map(q=>q.prompt)]
+    })
+   });
+   const data=await res.json().catch(()=>({}));
+   if(!res.ok)throw Error('Lot '+(Math.floor(offset/batchSize)+1)+' : '+(data.error||data.message||'Service IA indisponible'));
+   if(!Array.isArray(data.questions)||data.questions.length!==batchCount)
+    throw Error('Le générateur a renvoyé '+(data.questions?.length??0)+' questions au lieu de '+batchCount+' pour ce lot. Aucune question n’a été ajoutée.');
+   if(!generatedTitle)generatedTitle=String(data.title||'').trim();
+   const normalized=new Set([...existing,...items.map(q=>q.prompt)].map(q=>String(q).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim().toLowerCase()));
+   for(const question of data.questions){
+    const key=String(question.prompt||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim().toLowerCase();
+    if(!key||normalized.has(key))throw Error('Une question générée est répétée : aucun lot n’a été ajouté.');
+    normalized.add(key);
+   }
+   items.push(...data.questions);
+  }
+  if(items.length!==count)throw Error('Génération incomplète : '+items.length+' question(s) sur '+count+'.');
   // Préserver les questions rédigées ; supprimer uniquement la carte d'accueil vide.
   const cards=[...document.querySelectorAll('#questionEditor .quizQ')];
   if(cards.length===1&&!cards[0].querySelector('.prompt')?.value.trim())cards[0].remove();
   // Un titre automatique est proposé uniquement si le champ est encore vide.
   const titleField=by('quizTitle');
   if(!titleField.value.trim()){
-   const suggested=String(data.title||'').trim();
+   const suggested=generatedTitle;
    titleField.value=(suggested||autoTitle(source)).slice(0,150);
    titleField.dispatchEvent(new Event('input',{bubbles:true}));
   }
