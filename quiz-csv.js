@@ -96,7 +96,7 @@
         throw Error('Ligne ' + line + ' : explication ou notion trop longue.');
       return { prompt, options, correct_index: correct, explanation, concept_title: concept };
     });
-    if (items.length > 50) throw Error('Maximum 50 questions par quiz.');
+    if (items.length > 200) throw Error('Maximum 200 questions par quiz.');
     return items;
   }
 
@@ -137,8 +137,8 @@
     const isPlaceholder=previous.length===1&&!previous[0].querySelector('.prompt')?.value.trim()&&
       [...previous[0].querySelectorAll('.option')].every(x=>!x.value.trim());
     const previousCount=previous.length-(isPlaceholder?1:0);
-    if(previousCount+items.length>50)
-      throw Error('Limite de 50 questions : retire quelques questions avant cet import.');
+    if(previousCount+items.length>200)
+      throw Error('Limite de 200 questions : retire quelques questions avant cet import.');
     if(typeof addQuestion!=='function')
       throw Error('Éditeur indisponible : recharge la page.');
     if(isPlaceholder)previous[0].remove();
