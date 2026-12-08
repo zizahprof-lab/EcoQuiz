@@ -112,3 +112,45 @@ body.eq-home .door.teacher p{color:#c7d2fe}
 body.eq-home .student .btn{background:var(--eq-indigo) !important;border-radius:12px}
 body.eq-home .teacher .btn{background:#fff !important;color:var(--eq-night) !important;border-radius:12px}
 body.eq-home .lead{color:var(--eq-muted)}
+
+/* ===== Ambiance plus chaleureuse (décembre 2026) ===== */
+:root{--eq-ground:#fbf7f1;--eq-warm-line:#efe6da}
+body.eq-teacher{font-size:15px}
+body.eq-teacher .card{box-shadow:0 10px 30px rgba(120,84,40,.07) !important}
+body.eq-teacher main{max-width:1120px !important}
+body.eq-teacher .eqHello{font-size:14px !important;color:#fde68a !important;font-weight:600}
+body.eq-teacher h2{font-size:20px;font-weight:800}
+
+/* Classes : une couleur par classe, comme sur les supports de cours */
+body.eq-teacher .classTile .classTileTitle{font-size:17px;font-weight:800;color:var(--eq-ink)}
+body.eq-teacher .classCover{height:100px}
+body.eq-teacher .classBook{font-size:46px}
+body.eq-teacher .classFam-rose .classCover{background:linear-gradient(135deg,#fbcfe8,#f9a8d4)}
+body.eq-teacher .classFam-rose .classBook{color:#9e2a5e}
+body.eq-teacher .classFam-orange .classCover{background:linear-gradient(135deg,#fed7aa,#fdba74)}
+body.eq-teacher .classFam-orange .classBook{color:#b3470d}
+body.eq-teacher .classFam-vert .classCover{background:linear-gradient(135deg,#bbf7d0,#86efac)}
+body.eq-teacher .classFam-vert .classBook{color:#1e6b3a}
+body.eq-teacher .classFam-bleu .classCover{background:linear-gradient(135deg,#bae6fd,#7dd3fc)}
+body.eq-teacher .classFam-bleu .classBook{color:#17507f}
+body.eq-teacher .classFam-turquoise .classCover{background:linear-gradient(135deg,#ccfbf1,#5eead4)}
+body.eq-teacher .classFam-turquoise .classBook{color:#0f5f58}
+body.eq-teacher .classFam-indigo .classCover{background:linear-gradient(135deg,#e0e7ff,#c7d2fe)}
+body.eq-teacher .classFam-indigo .classBook{color:#3730a3}
+body.eq-teacher .classTag{background:rgba(255,255,255,.75) !important;color:#1e1b4b !important;border-radius:999px !important}
+
+/* Élèves : initiales et moyennes en couleur */
+body.eq-teacher .eqPerson{display:inline-flex;align-items:center;gap:10px}
+body.eq-teacher .eqAvatar{flex:none;width:30px;height:30px;border-radius:50%;background:#fde68a;color:#78350f;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+body.eq-teacher tr:nth-child(3n+2) .eqAvatar{background:#fbcfe8;color:#831843}
+body.eq-teacher tr:nth-child(3n) .eqAvatar{background:#c7d2fe;color:#312e81}
+body.eq-teacher .eqScore{display:inline-block;min-width:58px;text-align:center;font-weight:800;border-radius:999px;padding:4px 10px}
+body.eq-teacher .eqScore-good{background:#d1fae5;color:#065f46}
+body.eq-teacher .eqScore-mid{background:#fef3c7;color:#92400e}
+body.eq-teacher .eqScore-low{background:#ffe4e6;color:#9f1239}
+body.eq-teacher .eqScore-none{background:#f1efe9;color:#6b6457}
+body.eq-teacher tbody tr:hover td{background:#fffbf3}
+
+/* Élève et accueil : même fond chaleureux */
+body.eq-student .studentGreeting{background:linear-gradient(120deg,#fef3c7,#fce7f3) !important}
+body.eq-home .door.student{background:#fff}
